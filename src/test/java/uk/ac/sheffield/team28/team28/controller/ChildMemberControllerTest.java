@@ -33,6 +33,12 @@ public class ChildMemberControllerTest {
     @MockBean
     private ChildMemberService childMemberService;
 
+    @MockBean
+    private uk.ac.sheffield.team28.team28.repository.MusicRepository musicRepository;
+
+    @MockBean
+    private uk.ac.sheffield.team28.team28.service.LoanService loanService;
+
     @Mock
     private BindingResult bindingResult;
 
@@ -51,6 +57,9 @@ public class ChildMemberControllerTest {
     @WithMockUser(username = "u", password = "p", roles = { "USER" })
     void shouldReturnChildDashboard() throws Exception {
         Long childMemberId = 123L;
+        var child = new uk.ac.sheffield.team28.team28.model.ChildMember();
+        child.setId(childMemberId);
+        when(childMemberService.getChildById(childMemberId)).thenReturn(child);
         mockMvc.perform(get("/child/dashboard/{childMemberId}", childMemberId))
                 .andExpect(status().isOk())
                 .andExpect(view().name("childDashboard"))

@@ -45,7 +45,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(controllers = DirectorController.class)
 @ContextConfiguration(classes = Team28Application.class)
 @Import(SecurityConfig.class)
-@WithMockUser(username = "director@test.com", password = "Director1", roles = "DIRECTOR")
+@WithMockUser(username = "director@test.com", password = "Director1", roles = "Director")
 class DirectorControllerTest {
 
     @Autowired
@@ -698,22 +698,22 @@ class DirectorControllerTest {
         testChildMember.setFirstName("Test");
         testChildMember.setLastName("Test");
 
-        when(childMemberRepository.findByName("Test Test"))
+        when(childMemberService.getChildByFullName("Test Test"))
                 .thenReturn(Optional.of(testChildMember));
         when(childMemberService.addChildMemberToBand(testChildMember.getId()))
                 .thenReturn(null);
         mockMvc.perform(post("/director/addChildToBandByName")
                         .param("fullName", "Test Test"))
-                .andExpect(status().isOk());
+                .andExpect(redirectedUrl("/director/trainingBand?success=true"));
 
     }
     @Test
     public void testAddChildToBandByNameWithException() throws Exception {
-        when(childMemberRepository.findByName("Test"))
-                .thenReturn(Optional.of(new ChildMember()));
+        when(childMemberService.getChildByFullName("Test Test"))
+                .thenReturn(Optional.empty());
         mockMvc.perform(post("/director/addChildToBandByName")
                 .param("fullName", "Test Test"))
-                .andExpect(status().isNotFound());
+                .andExpect(redirectedUrl("/director/trainingBand?error=true"));
 
     }
 
@@ -724,7 +724,7 @@ class DirectorControllerTest {
         when(childMemberService.removeChildMemberFromBand(childMemberId))
                 .thenReturn(null);
         mockMvc.perform(post("/director/removeChildFromBand/{childMemberId}", childMemberId))
-                .andExpect(status().isOk());
+                .andExpect(redirectedUrl("/director/trainingBand?success=true"));
     }
     @Test
     public void testRemoveMemberFromBandForNonExistingChild() throws Exception {
@@ -732,7 +732,7 @@ class DirectorControllerTest {
         when(childMemberService.removeChildMemberFromBand(childMemberId))
                 .thenThrow(new Exception("Test Exception"));
         mockMvc.perform(post("/director/removeChildFromBand/{childMemberId}", childMemberId))
-                .andExpect(status().isNotFound());
+                .andExpect(redirectedUrl("/director/trainingBand?error=true"));
     }
 
 

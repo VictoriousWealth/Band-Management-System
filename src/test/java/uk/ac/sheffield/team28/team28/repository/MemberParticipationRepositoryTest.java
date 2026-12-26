@@ -63,6 +63,7 @@ public class MemberParticipationRepositoryTest {
 
     @Test
     void testFindByPerformanceIdAndMemberId_WhenFound() {
+        memberParticipationRepository.save(new MemberParticipation(performance, member, true));
         Optional<MemberParticipation> result = memberParticipationRepository.findByPerformanceIdAndMemberId(performance.getId(), member.getId());
         System.out.println("HEEEEEEEEEEEEEEEEERE " + memberParticipationRepository.findByPerformanceIdAndMemberId(performance.getId(), member.getId()));
         // Check result

@@ -43,29 +43,18 @@ public class MusicRepositoryTest {
     private Music music2;
     private Order order;
 
+    @Autowired
+    private MemberRepository memberRepository;
+
     @BeforeEach
     void setUp() {
-        music1 = new Music();
-        music1.setId(1L);
-        music1.setBandInPractice(BandInPractice.Senior);
-        music1.setArranger("Me");
-        musicRepository.save(music1);
-
-        music2 = new Music();
-        music2.setId(2L);
-        music2.setBandInPractice(BandInPractice.Training);
-        music2.setArranger("Me");
-        musicRepository.save(music2);
-
-        Item item = new Item();
-        item.setId(1L);
-        itemRepository.save(item);
-        order = new Order();
-        order.setItem(item);
-        orderRepository.save(order);
-
-        music1.setItem(item);
-        musicRepository.save(music1);
+        Item first = itemRepository.save(new Item(ItemType.Music, "First", "Composer", ""));
+        Item second = itemRepository.save(new Item(ItemType.Music, "Second", "Composer", ""));
+        music1 = musicRepository.save(new Music(first, "Me", BandInPractice.Senior));
+        music2 = musicRepository.save(new Music(second, "Me", BandInPractice.Training));
+        Member member = memberRepository.save(new Member(null, "member@example.com", "password",
+                MemberType.ADULT, "0901234567", "John", "Doe"));
+        order = orderRepository.save(new Order(member, first, LocalDate.now()));
     }
 
     @Test

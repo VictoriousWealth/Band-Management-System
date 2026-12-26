@@ -15,6 +15,9 @@ import static org.mockito.Mockito.*;
 public class InstrumentServiceTest {
 
     @Mock
+    private LoanService loanService;
+
+    @Mock
     private InstrumentRepository instrumentRepository;
     @Mock
     private InstrumentDto instrumentDto;
@@ -28,6 +31,7 @@ public class InstrumentServiceTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
+        instrumentService.loanService = loanService;
     }
 
     @Test
@@ -81,6 +85,19 @@ public class InstrumentServiceTest {
 
 
     @Test
+    void testCannotDeleteInstrumentOnLoan() {
+        Instrument instrument = new Instrument();
+        Item item = new Item();
+        item.setId(2L);
+        instrument.setItem(item);
+        when(instrumentRepository.getReferenceById(1L)).thenReturn(instrument);
+        when(loanService.findActiveLoanByItemId(2L)).thenReturn(new Loan());
+        assertThrows(IllegalArgumentException.class, () -> instrumentService.deleteInstrument(1L));
+        verify(instrumentRepository, never()).delete(instrument);
+        verify(itemRepository, never()).delete(item);
+    }
+
+    @Test
     void testDeleteInstrument() {
         //The already exisitng instrument
         Instrument instrument = new Instrument();
@@ -89,6 +106,8 @@ public class InstrumentServiceTest {
         //Mock the repo response
         when(instrumentRepository.getReferenceById(1L)).thenReturn(instrument);
         //Delete the instrument
+        item.setId(2L);
+        when(loanService.findActiveLoanByItemId(2L)).thenThrow(new IllegalStateException("No active loan"));
         instrumentService.deleteInstrument(1L);
         //Make sure its deleted
         verify(instrumentRepository, times(1)).getReferenceById(1L);

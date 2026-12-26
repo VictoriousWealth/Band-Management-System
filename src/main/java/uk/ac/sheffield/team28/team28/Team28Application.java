@@ -19,13 +19,17 @@ public class Team28Application {
 	}
 
 	@Bean
+	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "director.email")
 	public CommandLineRunner createDirector(MemberRepository memberRepository, PasswordEncoder passwordEncoder) {
 		return (args) -> {
-			String dirFirstName = "Director";
+			String dirFirstName = "Band";
 			String dirLastName = "Director";
-			String dirEmail = "Director@test.com";
-			String dirNumber = "0123456789";
-			String dirPassword = "Director1";
+			String dirEmail = System.getenv("DIRECTOR_EMAIL");
+			String dirNumber = System.getenv("DIRECTOR_PHONE");
+			String dirPassword = System.getenv("DIRECTOR_PASSWORD");
+			if (dirEmail == null || dirNumber == null || dirPassword == null || dirPassword.isBlank()) {
+				return;
+			}
 			MemberType memberType = MemberType.DIRECTOR;
 			Optional<Member> maybeDirector = memberRepository.findByEmail(dirEmail);
 			if (maybeDirector.isEmpty()) {

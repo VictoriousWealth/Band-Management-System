@@ -35,8 +35,7 @@ public class ChildMemberRepositoryTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        parent = new Member(1L, "parent@test.com", "password", MemberType.ADULT, "0901234567", "John", "Doe");
-        memberRepository.save(parent);
+        parent = memberRepository.save(new Member(null, "parent@test.com", "password", MemberType.ADULT, "0901234567", "John", "Doe"));
 
     }
 
@@ -68,12 +67,11 @@ public class ChildMemberRepositoryTest {
     void testFindAllParents() {
         int currentSize = childMemberRepository.findAllParents().size();
         LocalDate date = LocalDate.of(2018, 1, 8);
-        Member parent2 = new Member(1L, "parent@test2.com", "password", MemberType.ADULT, "0901234567", "Jack", "Doe");
+        Member parent2 = memberRepository.save(new Member(null, "parent@test2.com", "password", MemberType.ADULT, "0901234568", "Jack", "Doe"));
         ChildMember child1 = new ChildMember("Johnny", "Doe", parent2,date);
         ChildMember child2 = new ChildMember("Jane", "Doe", parent2, date);
         childMemberRepository.save(child1);
         childMemberRepository.save(child2);
-        memberRepository.save(parent2);
         List<Member> parents = childMemberRepository.findAllParents();
         for (Member member : parents) {
             System.out.println("Member: " + member.getFirstName());

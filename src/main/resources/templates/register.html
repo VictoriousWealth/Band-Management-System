@@ -15,6 +15,9 @@
     <div class="content-wrapper">
         <div class="container register-container">
             <h2 class="text-center">Register</h2>
+            <p th:if="${@environment.matchesProfiles('demo')}" class="alert alert-info">
+                Public demo: use fictional details and a unique test password. Data resets on restart.
+            </p>
 
             <div th:if="${errorMessage}" class="alert alert-danger mt-3" th:text="${errorMessage}"></div>
             <div th:if="${successMessage}" class="alert alert-success mt-3" th:text="${successMessage}"></div>

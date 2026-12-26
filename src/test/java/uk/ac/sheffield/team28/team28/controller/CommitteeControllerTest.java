@@ -34,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(controllers = CommitteeController.class)
 @ContextConfiguration(classes = Team28Application.class)
 @Import(SecurityConfig.class)
-@WithMockUser(username = "director@test.com", password = "Director1", roles = "DIRECTOR")
+@WithMockUser(username = "director@test.com", password = "Director1", roles = "Director")
 public class CommitteeControllerTest {
     @Autowired
     private MockMvc mockMvc;

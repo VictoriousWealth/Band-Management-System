@@ -18,6 +18,9 @@ import static org.mockito.Mockito.*;
 public class LoanServiceTest {
 
     @Mock
+    private ChildMemberService childMemberService;
+
+    @Mock
     private InstrumentRepository instrumentRepository;
     @Mock
     private InstrumentDto instrumentDto;

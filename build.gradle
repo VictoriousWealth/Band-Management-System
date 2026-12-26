@@ -28,6 +28,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-devtools'
     runtimeOnly 'com.mysql:mysql-connector-j'
     testImplementation 'org.springframework.security:spring-security-test'
+    runtimeOnly 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
 }

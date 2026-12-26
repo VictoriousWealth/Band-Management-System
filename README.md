@@ -1,4 +1,22 @@
-This document provides a comprehensive overview of the Band Management System, a Java Spring Boot application designed for managing the members, inventory, and activities of a musical band.
+# Band Management System
+
+[Open the live demo](https://band-management-system.nick-efe-oni.dev/) |
+[Register a test member](https://band-management-system.nick-efe-oni.dev/auth/register)
+
+The old Heroku app is retired. Use Java 17 and a dedicated MySQL database.
+Provide `SPRING_DATASOURCE_URL` (JDBC), `SPRING_DATASOURCE_USERNAME` and
+`SPRING_DATASOURCE_PASSWORD` in the host environment. Set `DIRECTOR_EMAIL`,
+`DIRECTOR_PHONE` and a unique `DIRECTOR_PASSWORD` only for initial setup.
+Run `./gradlew test bootJar`; the server uses `PORT` or 8080. Tests use H2,
+not the hosted database. Never reuse credentials from the legacy demo.
+Repository tests create their own related records and do not require a
+preloaded director, member, order or inventory.
+The instrument service tests cover deletion with and without an active loan.
+
+The hosted demo uses the `demo` profile with an in-memory H2 database. Use
+fictional details only. Data resets when the container restarts. The H2 console
+is disabled. The standard profile continues to use MySQL.
+Register using the public demo notice on the registration page.
 
 -----
 

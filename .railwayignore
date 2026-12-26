@@ -1,0 +1,9 @@
+.gradle
+.gradle/**
+.git
+build
+bin
+cloudflare
+.env*
+**/*.key
+**/*.md
