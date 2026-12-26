@@ -17,6 +17,7 @@ The hosted demo uses the `demo` profile with an in-memory H2 database. Use
 fictional details only. Data resets when the container restarts. The H2 console
 is disabled. The standard profile continues to use MySQL.
 Register using the public demo notice on the registration page.
+The Cloudflare route lives in `cloudflare/`; Wrangler's local state is ignored.
 
 -----
 
